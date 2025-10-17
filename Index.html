@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./img/logosnfond.png" style="width: 2000px; height: auto;">
+    <title>Lecturama</title>
+    <style>
+        body {
+            background-image: url('./img/fondopag.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Georgia', serif;
+            color: #2e2e2e;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .legends-section {
+            padding: 40px 0;
+            background: rgba(26, 18, 0, 0.85);
+            border-radius: 10px;
+            border: 1px solid #5d4a1a;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            margin: 40px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #d4af37;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 3px;
+            background: #8b6914;
+            margin: 10px auto;
+        }
+
+        .legends-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 25px;
+        }
+
+        .legend-card {
+            background: rgba(43, 32, 0, 0.7);
+            border-radius: 8px;
+            padding: 25px;
+            border: 1px solid #8b6914;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: rgba(53, 40, 0, 0.8);
+        }
+
+        .legend-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #d4af37;
+            border-bottom: 1px solid #8b6914;
+            padding-bottom: 8px;
+        }
+
+        .legend-description {
+            margin-bottom: 20px;
+            color: #b89c5a;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .read-btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #000000;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Lora', serif;
+            border: 1px solid #8b6914;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .read-btn:hover {
+            background: #8b6914;
+            color: #1a1200;
+        }
+
+        .clock-container {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .clock-time {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .clock-date {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .construction-notice {
+            text-align: center;
+            background: linear-gradient(135deg, #d4a017, #b78d12);
+            color: rgb(0, 0, 0);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            max-width: 500px;
+            margin: 40px auto;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            color: #222;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            color: #0077cc;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #0077cc;
+        }
+
+        .modal-body {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Reloj en esquina superior izquierda -->
+    <div class="clock-container">
+        <div class="clock-time" id="current-time">00:00:00</div>
+        <div class="clock-date" id="current-date">Cargando...</div>
+    </div>
+    
+    <div style="text-align:center; margin-top: 2rem;">
+        <img src="logosnfond.png" alt="Logo" style="max-width:900px; width:200%; height:auto;">
+    </div>
+    
+    <div class="construction-notice">
+        <p>Página en Proceso de Creación, By: Maximiliano Amico Torres</p>
+    </div>
+
+    <h1 style="text-align:center;">Hola, Bienvenidos a Lecturama</h1>
+    <p style="text-align:center;">Lee las Leyenda de Terror mas Largas y Entretenidas</p>
+
+    <!-- Apartado de leyendas estilo horizontal -->
+    <section class="legends-section">
+        <div class="container">
+            <h2 class="section-title">Leyendas de Terror</h2>
+            <div class="legends-container">
+                <!-- La Llorona - CORREGIDO -->
+                <div class="legend-card">
+                    <h3 class="legend-title">La Llorona</h3>
+                    <p class="legend-description">La historia de una mujer que ahogó a sus hijos y ahora vaga por las
+                        noches lamentándose y buscándolos...</p>
+                    <a href="la-llorona.html" class="read-btn" data-story="llorona">Leer Historia</a>
+                </div>
+
+                <!-- El Chupacabras -->
+                <div class="legend-card">
+                    <h3 class="legend-title">El Chupacabras</h3>
+                    <p class="legend-description">Una criatura misteriosa que ataca al ganado y bebe su sangre, dejando
+                        un rastro de terror...</p>
+                    <a href="El-Chupacabras.html" class="read-btn" data-story="chupacabras">Leer
+                        Historia</a>
+                </div>
+
+                <!-- El Silbón -->
+                <div class="legend-card">
+                    <h3 class="legend-title">El Silbón</h3>
+                    <p class="legend-description">El fantasma de un joven que asesinó a su padre y ahora vaga silbando
+                        una melodía escalofriante...</p>
+                    <a href="el-silbon.html" class="read-btn" data-story="silbon">Leer Historia</a>
+                </div>
+
+                <!-- El Cadejo -->
+                <div class="legend-card">
+                    <h3 class="legend-title">El Cadejo</h3>
+                    <p class="legend-description">Un perro sobrenatural que aparece por las noches para proteger o
+                        atormentar a los trasnochadores...</p>
+                    <a href="el-cadejo.html" class="read-btn" data-story="cadejo">Leer Historia</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal para historias -->
+    <div class="modal" id="story-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title" id="modal-story-title">Título de la Historia</h2>
+            <div class="modal-body" id="modal-story-body">
+                <!-- Contenido de la historia se cargará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            // Formatear hora
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            // Formatear fecha
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            const dateString = now.toLocaleDateString('es-ES', options);
+            // Actualizar elementos
+            document.getElementById('current-time').textContent = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('current-date').textContent = dateString;
+        }
+        // Actualizar inmediatamente y luego cada segundo
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Historias
+        const stories = {
+            llorona: {
+                title: "La Llorona",
+                content: `<p>La Llorona es una de las leyendas más conocidas de México. Cuenta la historia de una mujer que, en un arrebato de celos o desesperación, ahogó a sus hijos en un río. Después de darse cuenta de lo que había hecho, se quitó la vida. Desde entonces, su alma en pena vaga por las noches cerca de ríos y lagos, lamentándose y gritando "¡Ay, mis hijos!" mientras busca a sus hijos perdidos.</p><p>Se dice que quienes escuchan su llanto están destinados a la desgracia, y que aparece especialmente en noches de luna llena. Algunas versiones de la leyenda sugieren que busca reemplazar a los niños que perdió, por lo que se lleva a los niños que encuentra desprotegidos.</p>`
+            },
+            chupacabras: {
+                title: "El Chupacabras",
+                content: `<p>La leyenda del Chupacabras comenzó a circular en Puerto Rico a mediados de la década de 1990, cuando varios agricultores reportaron el hallazgo de sus animales de granja muertos en circunstancias misteriosas.</p><p>Lo peculiar era que los animales presentaban pequeñas incisiones en el cuello y estaban completamente desangrados. No había señales de lucha ni rastros de los depredadores habituales. Las teorías sobre el origen de esta criatura varían desde un experimento genético que salió mal hasta una entidad extraterrestre.</p><p>Los testigos describen al Chupacabras como una criatura bípeda de aproximadamente un metro de altura, con piel escamosa grisácea o verdosa, grandes ojos rojos y espinas afiladas a lo largo de su espalda. Otros lo describen más parecido a un perro o coyote, pero sin pelaje y con colmillos prominentes.</p>`
+            },
+            silbon: {
+                title: "El Silbón",
+                content: `<p>En los Llanos venezolanos se cuenta la historia de un joven llamado Santos, quien tenía un terrible vicio por el alcohol y una pésima relación con su padre. Santos era holgazán y solo pensaba en divertirse, mientras que su padre era un hombre trabajador y estricto.</p><p>Un día, después de una fuerte discusión, Santos en un arranque de ira asesinó a su propio padre. Como si esto no fuera suficiente, le abrió el pecho, le sacó las vísceras y se las llevó a su madre para que las cocinara, mintiéndole diciendo que eran de un venado que había cazado.</p><p>Cuando la madre descubrió la horrible verdad, maldijo a su hijo condenándolo a vagar por la eternidad cargando con los huesos de su padre en un saco. Se dice que el castigo incluye que los huesos suenen como maracas anunciando su llegada, y que debe silbar constantemente una melodía que se hace más fuerte cuando está lejos y más débil cuando está cerca.</p>`
+            },
+            cadejo: {
+                title: "El Cadejo",
+                content: `<p>En las tierras centroamericanas se habla de dos cadejos: uno blanco y uno negro. El cadejo blanco es un espíritu protector que cuida a los trasnochadores, especialmente a aquellos que caminan solos por la noche después de una jornada de trabajo honesto. El cadejo negro, por el contrario, es un ser malévolo que busca hacer daño a los borrachos y pendencieros.</p><p>Se dice que ambas criaturas tienen la apariencia de perros grandes, casi del tamaño de un ternero, con ojos brillantes como carbones encendidos y patas de cabra. El cadejo blanco tiene el pelaje claro y brillante, mientras que el negro es oscuro como la medianoche.</p><p>La leyenda cuenta que estos seres siguen a las personas durante sus caminos nocturnos, pero nunca atacan al mismo tiempo. Si el cadejo blanco está protegiendo a alguien, el negro no se acercará, y viceversa.</p>`
+            },
+            tulivieja: {
+                title: "La Tulivieja",
+                content: `<p>La leyenda de la Tulivieja es una de las más tristes del folclore panameño. Cuenta la historia de una joven y hermosa mujer que tenía un romance prohibido con un hombre de otro pueblo. Fruto de esta relación nació un niño, pero la joven, temiendo la deshonra y el rechazo de su familia, decidió ocultar su maternidad.</p><p>Una noche, llevó al recién nacido a la orilla de un río y lo abandonó, dejando que las aguas se lo llevaran. Inmediatamente después, fue consumida por el remordimiento y corrió desesperadamente tras la corriente, pero era demasiado tarde.</p><p>Dios, enfurecido por su acto, la maldijo transformándola en un ser horrible: su rostro se deformó, su cabello se enredó y se llenó de nidos, y sus pies se voltearon hacia atrás. Desde entonces, vaga por los ríos y quebradas lamentándose y buscando al hijo que perdió.</p>`
+            },
+            sombreron: {
+                title: "El Sombrerón",
+                content: `<p>En las calles empedradas de la Antigua Guatemala se cuenta la historia del Sombrerón, un duende pequeño y misterioso que viste de negro y lleva un enorme sombrero del mismo color. Es conocido por su habilidad con la guitarra y su voz melodiosa que hechiza a las mujeres jóvenes y hermosas.</p><p>El Sombrerón no busca hacer daño físico, sino conquistar el corazón de las mujeres que le atraen. Se aparece por las noches, sentándose bajo la ventana de su enamorada para cantarle serenatas con canciones tan hermosas que ninguna mujer puede resistirse.</p>`
+            },
+            carreta: {
+                title: "La Carreta Chillona",
+                content: `<p>La Carreta Chillona es una leyenda popular de Nicaragua y otros países de Centroamérica. Se dice que una carreta fantasmagórica recorre las calles en la noche, anunciando la muerte de quienes la escuchan. Su sonido es aterrador y quienes la ven aseguran que está conducida por esqueletos y arrastrada por bueyes espectrales.</p>`
+            },
+            nahuala: {
+                title: "La Nahuala",
+                content: `<p>La Nahuala es un espíritu maligno que aterroriza a los habitantes de Puebla, México. Se dice que aparece en las noches para asustar a los niños y que su presencia está relacionada con antiguas casas embrujadas y sucesos inexplicables.</p>`
+            },
+            loca: {
+                title: "La Loca del Callejón",
+                content: `<p>La Loca del Callejón es la leyenda de una mujer que perdió la razón tras una tragedia y ahora vaga por los callejones en busca de venganza o de sus seres queridos. Su figura es temida por quienes caminan solos de noche.</p>`
+            },
+            charro: {
+                title: "El Charro Negro",
+                content: `<p>El Charro Negro es un jinete vestido de negro que aparece en los caminos ofreciendo riquezas a cambio de tu alma. Se dice que si aceptas su trato, tu destino estará marcado por la desgracia y el misterio.</p>`
+            }
+        };
+        
+        // Modal
+        const modal = document.getElementById('story-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const modalTitle = document.getElementById('modal-story-title');
+        const modalBody = document.getElementById('modal-story-body');
+        
+        document.querySelectorAll('.read-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                // Solo abrir modal si no es un enlace externo
+                if (this.getAttribute('href') && this.getAttribute('href') !== '#') {
+                    return; // Permitir que el enlace funcione normalmente
+                }
+                
+                const storyId = this.getAttribute('data-story');
+                if (stories[storyId]) {
+                    modalTitle.textContent = stories[storyId].title;
+                    modalBody.innerHTML = stories[storyId].content;
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    e.preventDefault();
+                }
+            });
+        });
+        
+        closeModal.addEventListener('click', function () {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+
+</html>
